@@ -1,0 +1,63 @@
+name: Build dashboard
+
+# Rebuilds the data model, the Power BI project and the preview images
+# whenever the scripts change, or when run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "requirements.txt", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the source project's data
+        uses: actions/checkout@v4
+        with:
+          repository: Rajdeep-Sutariya/fresh-meat-replenishment-optimization
+          path: source
+
+      - name: Get Microsoft's Power BI file schemas
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/microsoft/json-schemas.git schemas
+          git -C schemas sparse-checkout set fabric/item/report fabric/item/semanticModel
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt ruff
+
+      - name: Lint
+        run: ruff check scripts
+
+      - name: Build star schema (checks totals against the source project)
+        run: python scripts/build_model.py --source source
+
+      - name: Generate Power BI project
+        run: python scripts/generate_pbip.py
+
+      - name: Validate report files against Microsoft schemas
+        run: python scripts/validate_report.py powerbi --schemas schemas/fabric
+
+      - name: Render preview images
+        run: python scripts/render_previews.py
+
+      - name: Commit generated files
+        run: |
+          git add data docs powerbi
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild data model, Power BI project and previews"
+          git push
