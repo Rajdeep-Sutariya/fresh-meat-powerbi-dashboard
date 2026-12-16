@@ -1,0 +1,141 @@
+/// 13-week hold-out test: totals per replenishment scenario.
+table 'Scenario Summary'
+
+	/// Hold-out shrink cost.
+	measure 'Scenario Shrink Cost' = SUM ( 'Scenario Summary'[Shrink Cost Value] )
+		formatString: $#,0
+		displayFolder: Hold-out
+
+	/// Hold-out markdown dollars.
+	measure 'Scenario Markdown $' = SUM ( 'Scenario Summary'[Markdown Value] )
+		formatString: $#,0
+		displayFolder: Hold-out
+
+	/// Hold-out gross profit.
+	measure 'Scenario Gross Profit' = SUM ( 'Scenario Summary'[Gross Profit Value] )
+		formatString: $#,0
+		displayFolder: Hold-out
+
+	/// Hold-out net sales.
+	measure 'Scenario Net Sales' = SUM ( 'Scenario Summary'[Net Sales Value] )
+		formatString: $#,0
+		displayFolder: Hold-out
+
+	/// Forecast plan vs current allocation, 13-week hold-out.
+	measure 'Shrink Change' =
+			VAR _current = CALCULATE ( SUM ( 'Scenario Summary'[Shrink Cost Value] ), 'Scenario Summary'[Scenario] = "Current allocation" )
+			VAR _plan = CALCULATE ( SUM ( 'Scenario Summary'[Shrink Cost Value] ), 'Scenario Summary'[Scenario] = "Forecast plan" )
+			RETURN DIVIDE ( _plan - _current, _current )
+
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Hold-out
+
+	/// Forecast plan vs current allocation, 13-week hold-out.
+	measure 'Markdown Change' =
+			VAR _current = CALCULATE ( SUM ( 'Scenario Summary'[Markdown Value] ), 'Scenario Summary'[Scenario] = "Current allocation" )
+			VAR _plan = CALCULATE ( SUM ( 'Scenario Summary'[Markdown Value] ), 'Scenario Summary'[Scenario] = "Forecast plan" )
+			RETURN DIVIDE ( _plan - _current, _current )
+
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Hold-out
+
+	/// Forecast plan vs current allocation, 13-week hold-out.
+	measure 'Gross Profit Change' =
+			VAR _current = CALCULATE ( SUM ( 'Scenario Summary'[Gross Profit Value] ), 'Scenario Summary'[Scenario] = "Current allocation" )
+			VAR _plan = CALCULATE ( SUM ( 'Scenario Summary'[Gross Profit Value] ), 'Scenario Summary'[Scenario] = "Forecast plan" )
+			RETURN DIVIDE ( _plan - _current, _current )
+
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Hold-out
+
+	/// Forecast plan vs current allocation, 13-week hold-out.
+	measure 'Net Sales Change' =
+			VAR _current = CALCULATE ( SUM ( 'Scenario Summary'[Net Sales Value] ), 'Scenario Summary'[Scenario] = "Current allocation" )
+			VAR _plan = CALCULATE ( SUM ( 'Scenario Summary'[Net Sales Value] ), 'Scenario Summary'[Scenario] = "Forecast plan" )
+			RETURN DIVIDE ( _plan - _current, _current )
+
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Hold-out
+
+	/// Store-product-days with an empty shelf under the current allocation.
+	measure 'Current Stockout Rate' = DIVIDE ( CALCULATE ( SUM ( 'Scenario Summary'[Stockout Rate Pct] ), 'Scenario Summary'[Scenario] = "Current allocation" ), 100 )
+		formatString: 0.0%
+		displayFolder: Hold-out
+
+	/// Store-product-days with an empty shelf under the forecast plan.
+	measure 'Plan Stockout Rate' = DIVIDE ( CALCULATE ( SUM ( 'Scenario Summary'[Stockout Rate Pct] ), 'Scenario Summary'[Scenario] = "Forecast plan" ), 100 )
+		formatString: 0.0%
+		displayFolder: Hold-out
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+		sortByColumn: 'Scenario Order'
+
+	column 'Scenario Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Scenario Order
+
+	column 'Net Sales Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Net Sales Value
+
+	column 'Gross Profit Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Gross Profit Value
+
+	column 'Shrink Cost Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Shrink Cost Value
+
+	column 'Markdown Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Markdown Value
+
+	column 'Purchase Cost Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Purchase Cost Value
+
+	column 'Lost Sales Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Lost Sales Value
+
+	column 'Stockout Rate Pct'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Stockout Rate Pct
+
+	column 'Fill Rate Pct'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Fill Rate Pct
+
+	partition 'Scenario Summary' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/scenario_summary.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"scenario", "scenario_order", "net_sales", "gross_profit", "shrink_cost", "markdown_amount", "purchase_cost", "lost_sales_value", "stockout_rate_pct", "fill_rate_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"scenario", type text}, {"scenario_order", Int64.Type}, {"net_sales", type number}, {"gross_profit", type number}, {"shrink_cost", type number}, {"markdown_amount", type number}, {"purchase_cost", type number}, {"lost_sales_value", type number}, {"stockout_rate_pct", type number}, {"fill_rate_pct", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"scenario", "Scenario"}, {"scenario_order", "Scenario Order"}, {"net_sales", "Net Sales Value"}, {"gross_profit", "Gross Profit Value"}, {"shrink_cost", "Shrink Cost Value"}, {"markdown_amount", "Markdown Value"}, {"purchase_cost", "Purchase Cost Value"}, {"lost_sales_value", "Lost Sales Value"}, {"stockout_rate_pct", "Stockout Rate Pct"}, {"fill_rate_pct", "Fill Rate Pct"}})
+				in
+				    Renamed

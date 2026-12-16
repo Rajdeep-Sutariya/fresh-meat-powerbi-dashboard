@@ -1,0 +1,61 @@
+sku,product_name,category,cut_type,pack_description,shelf_life_days,regular_price,unit_cost,case_pack
+BF101,Ground Beef Regular Tube,Beef,Ground,454 g,7,5.97,4.37,6
+BF102,Medium Ground Beef,Beef,Ground,450 g,7,8.28,5.96,6
+BF103,Lean Ground Beef,Beef,Ground,450 g,7,8.92,6.51,6
+BF104,Extra Lean Ground Beef,Beef,Ground,450 g,7,9.58,6.89,6
+BF105,Lean Ground Beef Tube,Beef,Ground,454 g,7,7.98,5.72,6
+BF106,Lean Ground Beef Value Size,Beef,Ground,1.36 kg,7,22.68,16.99,4
+BF107,Medium Ground Beef Family Tray,Beef,Ground,1.20-1.40 kg,7,18.17,12.92,4
+BF108,Extra Lean Ground Beef Family Tray,Beef,Ground,1.20-1.50 kg,7,28.19,19.73,4
+BF109,Lean Ground Beef and Pork Tube,Beef,Ground,454 g,7,5.78,4.19,6
+BF201,AAA Sirloin Tip Roast,Beef,Roast,0.82-1.02 kg,9,22.8,16.96,4
+BF202,AAA Inside Blade Roast,Beef,Roast,0.80-1.40 kg,9,29.68,20.92,4
+BF203,Bottom Blade Roast,Beef,Roast,0.68-0.93 kg,9,21.24,15.27,4
+BF301,AAA Inside Round Steak 2-Pack,Beef,Steak,0.35-0.58 kg,9,14.94,10.92,4
+BF302,AAA Inside Round Sandwich Steak,Beef,Steak,0.33-0.60 kg,9,15.78,11.27,4
+BF303,AA Boneless Blade Steak,Beef,Steak,0.23-0.63 kg,9,12.81,9.01,4
+BF304,AAA Tri Tip Sirloin Steak,Beef,Steak,0.65-0.75 kg,9,24.48,17.67,4
+BF305,AA Striploin Steak,Beef,Steak,0.13-0.40 kg,9,12.26,9.18,6
+BF306,AAA Strip Loin Steak,Beef,Steak,0.20-0.50 kg,9,17.49,13.0,4
+BF307,AA Boneless Rib Steak,Beef,Steak,0.15-0.43 kg,9,16.81,11.95,4
+BF308,AAA Beef Cross Rib Steak,Beef,Steak,0.55-1.15 kg,9,25.22,18.86,4
+BF309,Top Sirloin Steak,Beef,Steak,0.29-0.38 kg,9,11.8,8.34,6
+BF310,AA Top Blade Steak Value Pack,Beef,Steak,0.70-1.20 kg,9,26.16,19.1,4
+BF311,AAA Sirloin Tip Steak Value Pack,Beef,Steak,0.67-0.97 kg,9,22.69,16.97,4
+BF312,AA Eye of Round Steak,Beef,Steak,0.25-0.58 kg,9,11.94,8.9,4
+BF401,AAA Stewing Beef Cubes,Beef,Stew & Stir Fry,0.40-1.00 kg,8,20.5,14.51,4
+BF402,AAA Stir Fry Beef Strips,Beef,Stew & Stir Fry,0.28-0.58 kg,8,14.42,10.4,4
+CK101,Boneless Skinless Chicken Breasts 3-5 pc,Chicken,Breast,0.70-1.14 kg,7,12.07,8.52,6
+CK102,Boneless Skinless Chicken Breasts 6-7 pc,Chicken,Breast,1.23-1.99 kg,7,20.38,14.59,4
+CK103,Boneless Skinless Chicken Breasts Raised Without Antibiotics 6-7 pc,Chicken,Breast,1.23-1.99 kg,7,23.88,16.91,4
+CK201,Bone-In Chicken Thighs 10-12 pc,Chicken,Thigh & Leg,1.34-2.17 kg,7,13.44,9.92,4
+CK202,Boneless Skinless Chicken Thighs 8 pc,Chicken,Thigh & Leg,0.51-0.88 kg,7,15.69,11.72,6
+CK203,Boneless Skinless Chicken Thighs Value Pack,Chicken,Thigh & Leg,0.77-1.32 kg,7,18.11,13.08,4
+CK204,Chicken Drumsticks Value Pack 18 pc,Chicken,Thigh & Leg,1.51-2.33 kg,7,14.71,10.99,4
+CK205,Chicken Leg Quarters 4-5 pc,Chicken,Thigh & Leg,1.28-2.10 kg,7,13.91,10.31,4
+CK206,BBQ Seasoned Chicken Thighs 6 pc,Chicken,Thigh & Leg,0.75-1.13 kg,7,11.99,8.54,6
+CK301,Whole Chicken,Chicken,Whole,1.34-2.04 kg,7,17.37,12.58,4
+CK302,Kansas City-Style BBQ Flattened Whole Chicken,Chicken,Whole,1.10-1.40 kg,7,18.38,12.98,4
+CK401,Split Chicken Wings 22 pc,Chicken,Wings,0.70-1.19 kg,7,13.92,10.06,6
+CK501,Lean Ground Chicken,Chicken,Ground,454 g,7,7.98,5.74,6
+CK502,Extra Lean Ground Chicken,Chicken,Ground,907 g,7,13.97,10.18,6
+CK601,Souvlaki Chicken Breast Skewers 4 pc,Chicken,Skewers,320 g,7,7.44,5.33,6
+TK101,Extra Lean Ground Turkey,Turkey,Ground,454 g,7,8.42,6.2,6
+TK201,Fresh Whole Turkey,Turkey,Whole,3.00-5.00 kg,12,26.28,19.21,2
+PK101,Bone-In Pork Picnic Roast,Pork,Roast,1.04-1.64 kg,9,8.76,6.13,4
+PK102,Boneless Pork Shoulder Roast,Pork,Roast,0.75-1.35 kg,9,13.82,10.23,4
+PK103,Seasoned Pork Sirloin Roast,Pork,Roast,800 g,9,12.0,8.66,4
+PK201,Bone-In Pork Chops Combo Pack,Pork,Chops,0.90-1.50 kg,8,14.38,10.41,4
+PK202,Boneless Pork Chops Centre and Rib End 9 pc,Pork,Chops,1.00-1.35 kg,8,15.25,10.74,4
+PK203,Fast Fry Pork Chops 12 pc,Pork,Chops,0.65-0.83 kg,8,12.57,9.16,6
+PK204,Boneless Pork Loin Centre and Rib Chops 4 pc,Pork,Chops,4 chops,8,13.98,10.39,6
+PK301,Pork Belly Slices,Pork,Belly & Ribs,0.55-1.15 kg,8,15.87,11.2,4
+PK302,St. Louis Style Pork Side Ribs,Pork,Belly & Ribs,0.91-1.19 kg,9,13.82,10.17,4
+PK401,Lean Ground Pork,Pork,Ground,454 g,7,4.97,3.55,6
+PK402,Lean Ground Pork Value Size,Pork,Ground,1.36 kg,7,14.18,10.1,4
+PK501,Ground Pork Sausage Meat,Pork,Sausage,500 g,10,6.97,5.19,6
+PK502,Kansas City-Style BBQ Pork Sausages 4 pc,Pork,Sausage,500 g,10,5.78,4.07,6
+PK503,Pork Breakfast Sausages Value Pack 26 pc,Pork,Sausage,26 sausages,10,12.63,9.42,6
+LB101,Lamb Shoulder Chops,Lamb,Chops,0.27-0.62 kg,10,13.58,9.59,4
+LB102,Lamb Loin Chops,Lamb,Chops,0.23-0.59 kg,10,15.02,10.63,4
+LB201,Lean Ground Lamb,Lamb,Ground,454 g,8,14.94,10.76,4

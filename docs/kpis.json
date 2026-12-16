@@ -1,0 +1,36 @@
+{
+  "history": {
+    "stores": 8,
+    "products": 60,
+    "days": 350,
+    "net_sales": 9835508.56,
+    "gross_profit": 1454911.0,
+    "gross_margin_pct": 14.8,
+    "shrink_cost": 729397.54,
+    "shrink_pct_of_sales": 7.4,
+    "markdown_amount": 737612.21,
+    "saturday_shrink_pct_of_received": 18.3,
+    "weekday_shrink_pct_of_received_range": [
+      2.5,
+      3.3
+    ]
+  },
+  "holdout_13_weeks": {
+    "shrink_cost_change_pct": -42.7,
+    "markdown_change_pct": -23.0,
+    "gross_profit_change_pct": 38.8,
+    "net_sales_change_pct": 0.4,
+    "stockout_rate_pct": [
+      5.89,
+      6.66
+    ],
+    "fill_rate_pct": [
+      98.32,
+      98.58
+    ],
+    "saturday_shrink_pct_of_received": [
+      21.8,
+      10.4
+    ]
+  }
+}

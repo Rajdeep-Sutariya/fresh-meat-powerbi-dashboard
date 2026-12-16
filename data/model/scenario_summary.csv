@@ -1,0 +1,4 @@
+scenario,scenario_order,units_received,units_sold,units_sold_cvp,units_shrunk,purchase_cost,net_sales,markdown_amount,shrink_cost,lost_sales_value,gross_profit,stockout_rate_pct,fill_rate_pct
+"Current, no markdowns",0,230510.0,192103.0,0.0,37515.0,2179642.2,2495233.39,0.0,366274.23,95428.16,315591.19,5.2,96.52
+Current allocation,1,230510.0,209559.0,25042.0,20015.0,2179642.2,2530863.68,194499.45,199431.15,50107.22,351221.48,5.89,98.32
+Forecast plan,2,217272.0,206960.0,19199.0,11082.0,2053523.76,2540967.14,149801.67,114249.1,43778.63,487443.38,6.66,98.58

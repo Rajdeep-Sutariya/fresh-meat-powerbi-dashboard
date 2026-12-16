@@ -1,0 +1,66 @@
+/// 13-week hold-out test results per delivery weekday.
+table 'Scenario by Truck Day'
+
+	/// Hold-out share of delivered packs written off, by truck day.
+	measure 'Truck Shrink % of Received' = DIVIDE ( SUM ( 'Scenario by Truck Day'[Truck Units Shrunk] ), SUM ( 'Scenario by Truck Day'[Truck Units Received] ) )
+		formatString: 0.0%
+		displayFolder: Hold-out
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+		sortByColumn: 'Scenario Order'
+
+	column 'Scenario Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Scenario Order
+
+	column 'Truck Day'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Truck Day
+		sortByColumn: 'Truck Day Number'
+
+	column 'Truck Day Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Truck Day Number
+
+	column 'Truck Units Received'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Truck Units Received
+
+	column 'Truck Units Shrunk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Truck Units Shrunk
+
+	column 'Truck Units Sold CVP'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Truck Units Sold CVP
+
+	partition 'Scenario by Truck Day' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/scenario_by_truck_day.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"scenario", "scenario_order", "truck_day", "truck_day_number", "units_received", "units_shrunk", "units_sold_cvp"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"scenario", type text}, {"scenario_order", Int64.Type}, {"truck_day", type text}, {"truck_day_number", Int64.Type}, {"units_received", Int64.Type}, {"units_shrunk", Int64.Type}, {"units_sold_cvp", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"scenario", "Scenario"}, {"scenario_order", "Scenario Order"}, {"truck_day", "Truck Day"}, {"truck_day_number", "Truck Day Number"}, {"units_received", "Truck Units Received"}, {"units_shrunk", "Truck Units Shrunk"}, {"units_sold_cvp", "Truck Units Sold CVP"}})
+				in
+				    Renamed

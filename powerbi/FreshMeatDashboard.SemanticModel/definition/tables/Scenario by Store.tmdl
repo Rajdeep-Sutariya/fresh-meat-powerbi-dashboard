@@ -1,0 +1,56 @@
+/// 13-week hold-out test results per store.
+table 'Scenario by Store'
+
+	/// Hold-out gross profit per store.
+	measure 'Store Gross Profit' = SUM ( 'Scenario by Store'[Store Gross Profit Value] )
+		formatString: $#,0
+		displayFolder: Hold-out
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+		sortByColumn: 'Scenario Order'
+
+	column 'Scenario Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Scenario Order
+
+	column 'Store ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	column 'Store Gross Profit Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store Gross Profit Value
+
+	column 'Store Shrink Cost Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store Shrink Cost Value
+
+	column 'Store Net Sales Value'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store Net Sales Value
+
+	partition 'Scenario by Store' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/scenario_by_store.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"scenario", "scenario_order", "store_id", "gross_profit", "shrink_cost", "net_sales"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"scenario", type text}, {"scenario_order", Int64.Type}, {"store_id", type text}, {"gross_profit", type number}, {"shrink_cost", type number}, {"net_sales", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"scenario", "Scenario"}, {"scenario_order", "Scenario Order"}, {"store_id", "Store ID"}, {"gross_profit", "Store Gross Profit Value"}, {"shrink_cost", "Store Shrink Cost Value"}, {"net_sales", "Store Net Sales Value"}})
+				in
+				    Renamed

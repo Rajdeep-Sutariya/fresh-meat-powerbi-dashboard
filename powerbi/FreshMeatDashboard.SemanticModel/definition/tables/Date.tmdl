@@ -1,0 +1,69 @@
+/// Calendar after the 14-day warm-up: one row per day.
+table Date
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Day Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Day Type
+
+	column Holiday
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Holiday
+
+	column Weekday
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday Number'
+
+	column 'Weekday Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Weekday Number
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: mmm d
+		summarizeBy: none
+		sourceColumn: Week Start
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column 'Delivery Day'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Delivery Day
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/dim_date.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"date", "day_type", "holiday", "weekday", "weekday_number", "week_start", "month", "month_number", "delivery_day"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"day_type", type text}, {"holiday", type text}, {"weekday", type text}, {"weekday_number", Int64.Type}, {"week_start", type date}, {"month", type text}, {"month_number", Int64.Type}, {"delivery_day", type logical}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"date", "Date"}, {"day_type", "Day Type"}, {"holiday", "Holiday"}, {"weekday", "Weekday"}, {"weekday_number", "Weekday Number"}, {"week_start", "Week Start"}, {"month", "Month"}, {"month_number", "Month Number"}, {"delivery_day", "Delivery Day"}})
+				in
+				    Renamed

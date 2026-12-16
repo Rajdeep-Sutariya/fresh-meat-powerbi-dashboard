@@ -1,0 +1,9 @@
+store_id,city,province,size_factor,store
+ST01,Halifax,NS,1.0,ST01 Halifax
+ST02,Dartmouth,NS,0.8,ST02 Dartmouth
+ST03,Moncton,NB,0.7,ST03 Moncton
+ST04,Toronto,ON,1.35,ST04 Toronto
+ST05,Mississauga,ON,1.25,ST05 Mississauga
+ST06,Calgary,AB,1.1,ST06 Calgary
+ST07,Edmonton,AB,1.0,ST07 Edmonton
+ST08,Surrey,BC,1.15,ST08 Surrey

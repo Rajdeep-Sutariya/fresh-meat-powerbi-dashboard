@@ -1,0 +1,43 @@
+/// One row per store.
+table Store
+
+	column 'Store ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	column Store
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Store
+
+	column City
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column Province
+		dataType: string
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Province
+
+	column 'Size Factor'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Size Factor
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/dim_store.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"store_id", "store", "city", "province", "size_factor"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"store_id", type text}, {"store", type text}, {"city", type text}, {"province", type text}, {"size_factor", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"store_id", "Store ID"}, {"store", "Store"}, {"city", "City"}, {"province", "Province"}, {"size_factor", "Size Factor"}})
+				in
+				    Renamed

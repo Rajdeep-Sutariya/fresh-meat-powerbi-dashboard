@@ -1,0 +1,59 @@
+relationship b0b0bb9402cf4db163019b7970146d2b
+	fromColumn: Sales.Date
+	toColumn: Date.Date
+
+relationship 681beea30d335e84fe678d81f294b69d
+	fromColumn: Sales.'Store ID'
+	toColumn: Store.'Store ID'
+
+relationship 53a6644550e39b7e264d4f3ef8efc747
+	fromColumn: Sales.SKU
+	toColumn: Product.SKU
+
+relationship 6095fd9648721d093ac5e7737fe46cfa
+	fromColumn: Inventory.Date
+	toColumn: Date.Date
+
+relationship de4cb8af53515e4ff8121114fd5e569c
+	fromColumn: Inventory.'Store ID'
+	toColumn: Store.'Store ID'
+
+relationship 0d0f6e5c301c2045bf148b75a53bd803
+	fromColumn: Inventory.SKU
+	toColumn: Product.SKU
+
+relationship f6a90192a31831fb3ba24d2bb31ee974
+	fromColumn: Shrink.Date
+	toColumn: Date.Date
+
+relationship 0ad19eae032833d9afd2fa5e5abf4f8e
+	fromColumn: Shrink.'Store ID'
+	toColumn: Store.'Store ID'
+
+relationship ac80fed8dad3b07d24bafd047802d6f9
+	fromColumn: Shrink.SKU
+	toColumn: Product.SKU
+
+relationship e219218e6a98d321ab93e59452a0fa6d
+	fromColumn: Deliveries.'Received Date'
+	toColumn: Date.Date
+
+relationship c648371e8b6ce1bcbbcca15c7cb9ada4
+	fromColumn: Deliveries.'Store ID'
+	toColumn: Store.'Store ID'
+
+relationship 28eb89cb78fc7990c3806c588c16b1f6
+	fromColumn: Deliveries.SKU
+	toColumn: Product.SKU
+
+relationship e76e6bbdea1d3e19cd80b9f6580ad9d7
+	fromColumn: 'Delivery Plan'.'Store ID'
+	toColumn: Store.'Store ID'
+
+relationship a8aea1ac9372433920a2fb95d8d261b1
+	fromColumn: 'Delivery Plan'.SKU
+	toColumn: Product.SKU
+
+relationship 01bb374dee23db635bc6703242e0dd4d
+	fromColumn: 'Scenario by Store'.'Store ID'
+	toColumn: Store.'Store ID'

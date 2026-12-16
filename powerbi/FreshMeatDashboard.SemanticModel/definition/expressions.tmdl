@@ -1,0 +1,2 @@
+/// Base URL that every table loads its CSV from (this GitHub repo).
+expression DataRoot = "https://raw.githubusercontent.com/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]

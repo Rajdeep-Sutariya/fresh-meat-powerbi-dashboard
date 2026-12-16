@@ -1,0 +1,13 @@
+scenario,scenario_order,truck_day,truck_day_number,units_received,units_sold_regular,units_sold_cvp,units_shrunk
+Current allocation,1,Monday,1,24114,22386,1190,538
+Current allocation,1,Tuesday,2,28658,25956,2119,583
+Current allocation,1,Wednesday,3,28144,25839,1835,470
+Current allocation,1,Thursday,4,32346,30018,1772,556
+Current allocation,1,Friday,5,36638,33452,2270,916
+Current allocation,1,Saturday,6,73522,42904,14568,16050
+Forecast plan,2,Monday,1,27756,24879,1999,878
+Forecast plan,2,Tuesday,2,23386,21339,1571,476
+Forecast plan,2,Wednesday,3,27424,25514,1352,558
+Forecast plan,2,Thursday,4,27822,26602,803,417
+Forecast plan,2,Friday,5,34276,33035,836,405
+Forecast plan,2,Saturday,6,71304,52428,11478,7398

@@ -1,0 +1,66 @@
+/// Packs written off unsold at expiry, valued at cost and retail.
+table Shrink
+
+	/// Cost of packs written off at expiry.
+	measure 'Shrink Cost' = SUM ( Shrink[Shrink Cost Amount] )
+		formatString: $#,0
+		displayFolder: Shrink
+
+	/// Packs written off at expiry.
+	measure 'Shrink Units' = SUM ( Shrink[Units Shrunk] )
+		formatString: #,0
+		displayFolder: Shrink
+
+	/// Shrink cost as a share of net sales.
+	measure 'Shrink % of Sales' = DIVIDE ( [Shrink Cost], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Shrink
+
+	column Date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Store ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	column SKU
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column 'Units Shrunk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Units Shrunk
+
+	column 'Shrink Cost Amount'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Shrink Cost Amount
+
+	column 'Shrink Retail Amount'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Shrink Retail Amount
+
+	partition Shrink = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/fact_shrink.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"date", "store_id", "sku", "units_shrunk", "shrink_cost", "shrink_retail"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"store_id", type text}, {"sku", type text}, {"units_shrunk", Int64.Type}, {"shrink_cost", type number}, {"shrink_retail", type number}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"date", "Date"}, {"store_id", "Store ID"}, {"sku", "SKU"}, {"units_shrunk", "Units Shrunk"}, {"shrink_cost", "Shrink Cost Amount"}, {"shrink_retail", "Shrink Retail Amount"}})
+				in
+				    Renamed

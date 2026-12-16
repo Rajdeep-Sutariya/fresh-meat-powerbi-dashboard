@@ -1,0 +1,351 @@
+date,day_type,holiday,weekday,weekday_number,week_start,month,month_number,delivery_day
+2025-12-15,Weekday,,Monday,1,2025-12-15,Dec 2025,202512,True
+2025-12-16,Weekday,,Tuesday,2,2025-12-15,Dec 2025,202512,True
+2025-12-17,Weekday,,Wednesday,3,2025-12-15,Dec 2025,202512,True
+2025-12-18,Weekday,,Thursday,4,2025-12-15,Dec 2025,202512,True
+2025-12-19,Weekend,,Friday,5,2025-12-15,Dec 2025,202512,True
+2025-12-20,Weekend,,Saturday,6,2025-12-15,Dec 2025,202512,True
+2025-12-21,Weekend,,Sunday,7,2025-12-15,Dec 2025,202512,False
+2025-12-22,Weekday,Christmas,Monday,1,2025-12-22,Dec 2025,202512,True
+2025-12-23,Weekday,Christmas,Tuesday,2,2025-12-22,Dec 2025,202512,True
+2025-12-24,Long weekend,Christmas,Wednesday,3,2025-12-22,Dec 2025,202512,True
+2025-12-25,Long weekend,Christmas,Thursday,4,2025-12-22,Dec 2025,202512,False
+2025-12-26,Long weekend,Christmas,Friday,5,2025-12-22,Dec 2025,202512,True
+2025-12-27,Long weekend,Christmas,Saturday,6,2025-12-22,Dec 2025,202512,True
+2025-12-28,Long weekend,Christmas,Sunday,7,2025-12-22,Dec 2025,202512,False
+2025-12-29,Weekday,,Monday,1,2025-12-29,Dec 2025,202512,True
+2025-12-30,Weekday,New Year,Tuesday,2,2025-12-29,Dec 2025,202512,True
+2025-12-31,Weekday,New Year,Wednesday,3,2025-12-29,Dec 2025,202512,True
+2026-01-01,Long weekend,New Year,Thursday,4,2025-12-29,Jan 2026,202601,False
+2026-01-02,Long weekend,New Year,Friday,5,2025-12-29,Jan 2026,202601,True
+2026-01-03,Long weekend,New Year,Saturday,6,2025-12-29,Jan 2026,202601,True
+2026-01-04,Long weekend,New Year,Sunday,7,2025-12-29,Jan 2026,202601,False
+2026-01-05,Weekday,,Monday,1,2026-01-05,Jan 2026,202601,True
+2026-01-06,Weekday,,Tuesday,2,2026-01-05,Jan 2026,202601,True
+2026-01-07,Weekday,,Wednesday,3,2026-01-05,Jan 2026,202601,True
+2026-01-08,Weekday,,Thursday,4,2026-01-05,Jan 2026,202601,True
+2026-01-09,Weekend,,Friday,5,2026-01-05,Jan 2026,202601,True
+2026-01-10,Weekend,,Saturday,6,2026-01-05,Jan 2026,202601,True
+2026-01-11,Weekend,,Sunday,7,2026-01-05,Jan 2026,202601,False
+2026-01-12,Weekday,,Monday,1,2026-01-12,Jan 2026,202601,True
+2026-01-13,Weekday,,Tuesday,2,2026-01-12,Jan 2026,202601,True
+2026-01-14,Weekday,,Wednesday,3,2026-01-12,Jan 2026,202601,True
+2026-01-15,Weekday,,Thursday,4,2026-01-12,Jan 2026,202601,True
+2026-01-16,Weekend,,Friday,5,2026-01-12,Jan 2026,202601,True
+2026-01-17,Weekend,,Saturday,6,2026-01-12,Jan 2026,202601,True
+2026-01-18,Weekend,,Sunday,7,2026-01-12,Jan 2026,202601,False
+2026-01-19,Weekday,,Monday,1,2026-01-19,Jan 2026,202601,True
+2026-01-20,Weekday,,Tuesday,2,2026-01-19,Jan 2026,202601,True
+2026-01-21,Weekday,,Wednesday,3,2026-01-19,Jan 2026,202601,True
+2026-01-22,Weekday,,Thursday,4,2026-01-19,Jan 2026,202601,True
+2026-01-23,Weekend,,Friday,5,2026-01-19,Jan 2026,202601,True
+2026-01-24,Weekend,,Saturday,6,2026-01-19,Jan 2026,202601,True
+2026-01-25,Weekend,,Sunday,7,2026-01-19,Jan 2026,202601,False
+2026-01-26,Weekday,,Monday,1,2026-01-26,Jan 2026,202601,True
+2026-01-27,Weekday,,Tuesday,2,2026-01-26,Jan 2026,202601,True
+2026-01-28,Weekday,,Wednesday,3,2026-01-26,Jan 2026,202601,True
+2026-01-29,Weekday,,Thursday,4,2026-01-26,Jan 2026,202601,True
+2026-01-30,Weekend,,Friday,5,2026-01-26,Jan 2026,202601,True
+2026-01-31,Weekend,,Saturday,6,2026-01-26,Jan 2026,202601,True
+2026-02-01,Weekend,,Sunday,7,2026-01-26,Feb 2026,202602,False
+2026-02-02,Weekday,,Monday,1,2026-02-02,Feb 2026,202602,True
+2026-02-03,Weekday,,Tuesday,2,2026-02-02,Feb 2026,202602,True
+2026-02-04,Weekday,,Wednesday,3,2026-02-02,Feb 2026,202602,True
+2026-02-05,Weekday,,Thursday,4,2026-02-02,Feb 2026,202602,True
+2026-02-06,Weekend,,Friday,5,2026-02-02,Feb 2026,202602,True
+2026-02-07,Weekend,,Saturday,6,2026-02-02,Feb 2026,202602,True
+2026-02-08,Weekend,,Sunday,7,2026-02-02,Feb 2026,202602,False
+2026-02-09,Weekday,,Monday,1,2026-02-09,Feb 2026,202602,True
+2026-02-10,Weekday,,Tuesday,2,2026-02-09,Feb 2026,202602,True
+2026-02-11,Weekday,,Wednesday,3,2026-02-09,Feb 2026,202602,True
+2026-02-12,Weekday,Family Day,Thursday,4,2026-02-09,Feb 2026,202602,True
+2026-02-13,Weekend,Family Day,Friday,5,2026-02-09,Feb 2026,202602,True
+2026-02-14,Long weekend,Family Day,Saturday,6,2026-02-09,Feb 2026,202602,True
+2026-02-15,Long weekend,Family Day,Sunday,7,2026-02-09,Feb 2026,202602,False
+2026-02-16,Long weekend,Family Day,Monday,1,2026-02-16,Feb 2026,202602,False
+2026-02-17,Weekday,,Tuesday,2,2026-02-16,Feb 2026,202602,True
+2026-02-18,Weekday,,Wednesday,3,2026-02-16,Feb 2026,202602,True
+2026-02-19,Weekday,,Thursday,4,2026-02-16,Feb 2026,202602,True
+2026-02-20,Weekend,,Friday,5,2026-02-16,Feb 2026,202602,True
+2026-02-21,Weekend,,Saturday,6,2026-02-16,Feb 2026,202602,True
+2026-02-22,Weekend,,Sunday,7,2026-02-16,Feb 2026,202602,False
+2026-02-23,Weekday,,Monday,1,2026-02-23,Feb 2026,202602,True
+2026-02-24,Weekday,,Tuesday,2,2026-02-23,Feb 2026,202602,True
+2026-02-25,Weekday,,Wednesday,3,2026-02-23,Feb 2026,202602,True
+2026-02-26,Weekday,,Thursday,4,2026-02-23,Feb 2026,202602,True
+2026-02-27,Weekend,,Friday,5,2026-02-23,Feb 2026,202602,True
+2026-02-28,Weekend,,Saturday,6,2026-02-23,Feb 2026,202602,True
+2026-03-01,Weekend,,Sunday,7,2026-02-23,Mar 2026,202603,False
+2026-03-02,Weekday,,Monday,1,2026-03-02,Mar 2026,202603,True
+2026-03-03,Weekday,,Tuesday,2,2026-03-02,Mar 2026,202603,True
+2026-03-04,Weekday,,Wednesday,3,2026-03-02,Mar 2026,202603,True
+2026-03-05,Weekday,,Thursday,4,2026-03-02,Mar 2026,202603,True
+2026-03-06,Weekend,,Friday,5,2026-03-02,Mar 2026,202603,True
+2026-03-07,Weekend,,Saturday,6,2026-03-02,Mar 2026,202603,True
+2026-03-08,Weekend,,Sunday,7,2026-03-02,Mar 2026,202603,False
+2026-03-09,Weekday,,Monday,1,2026-03-09,Mar 2026,202603,True
+2026-03-10,Weekday,,Tuesday,2,2026-03-09,Mar 2026,202603,True
+2026-03-11,Weekday,,Wednesday,3,2026-03-09,Mar 2026,202603,True
+2026-03-12,Weekday,,Thursday,4,2026-03-09,Mar 2026,202603,True
+2026-03-13,Weekend,,Friday,5,2026-03-09,Mar 2026,202603,True
+2026-03-14,Weekend,,Saturday,6,2026-03-09,Mar 2026,202603,True
+2026-03-15,Weekend,,Sunday,7,2026-03-09,Mar 2026,202603,False
+2026-03-16,Weekday,,Monday,1,2026-03-16,Mar 2026,202603,True
+2026-03-17,Weekday,,Tuesday,2,2026-03-16,Mar 2026,202603,True
+2026-03-18,Weekday,,Wednesday,3,2026-03-16,Mar 2026,202603,True
+2026-03-19,Weekday,,Thursday,4,2026-03-16,Mar 2026,202603,True
+2026-03-20,Weekend,,Friday,5,2026-03-16,Mar 2026,202603,True
+2026-03-21,Weekend,,Saturday,6,2026-03-16,Mar 2026,202603,True
+2026-03-22,Weekend,,Sunday,7,2026-03-16,Mar 2026,202603,False
+2026-03-23,Weekday,,Monday,1,2026-03-23,Mar 2026,202603,True
+2026-03-24,Weekday,,Tuesday,2,2026-03-23,Mar 2026,202603,True
+2026-03-25,Weekday,,Wednesday,3,2026-03-23,Mar 2026,202603,True
+2026-03-26,Weekday,,Thursday,4,2026-03-23,Mar 2026,202603,True
+2026-03-27,Weekend,,Friday,5,2026-03-23,Mar 2026,202603,True
+2026-03-28,Weekend,,Saturday,6,2026-03-23,Mar 2026,202603,True
+2026-03-29,Weekend,,Sunday,7,2026-03-23,Mar 2026,202603,False
+2026-03-30,Weekday,,Monday,1,2026-03-30,Mar 2026,202603,True
+2026-03-31,Weekday,,Tuesday,2,2026-03-30,Mar 2026,202603,True
+2026-04-01,Weekday,Easter,Wednesday,3,2026-03-30,Apr 2026,202604,True
+2026-04-02,Weekday,Easter,Thursday,4,2026-03-30,Apr 2026,202604,True
+2026-04-03,Long weekend,Easter,Friday,5,2026-03-30,Apr 2026,202604,False
+2026-04-04,Long weekend,Easter,Saturday,6,2026-03-30,Apr 2026,202604,True
+2026-04-05,Long weekend,Easter,Sunday,7,2026-03-30,Apr 2026,202604,False
+2026-04-06,Long weekend,Easter,Monday,1,2026-04-06,Apr 2026,202604,True
+2026-04-07,Weekday,,Tuesday,2,2026-04-06,Apr 2026,202604,True
+2026-04-08,Weekday,,Wednesday,3,2026-04-06,Apr 2026,202604,True
+2026-04-09,Weekday,,Thursday,4,2026-04-06,Apr 2026,202604,True
+2026-04-10,Weekend,,Friday,5,2026-04-06,Apr 2026,202604,True
+2026-04-11,Weekend,,Saturday,6,2026-04-06,Apr 2026,202604,True
+2026-04-12,Weekend,,Sunday,7,2026-04-06,Apr 2026,202604,False
+2026-04-13,Weekday,,Monday,1,2026-04-13,Apr 2026,202604,True
+2026-04-14,Weekday,,Tuesday,2,2026-04-13,Apr 2026,202604,True
+2026-04-15,Weekday,,Wednesday,3,2026-04-13,Apr 2026,202604,True
+2026-04-16,Weekday,,Thursday,4,2026-04-13,Apr 2026,202604,True
+2026-04-17,Weekend,,Friday,5,2026-04-13,Apr 2026,202604,True
+2026-04-18,Weekend,,Saturday,6,2026-04-13,Apr 2026,202604,True
+2026-04-19,Weekend,,Sunday,7,2026-04-13,Apr 2026,202604,False
+2026-04-20,Weekday,,Monday,1,2026-04-20,Apr 2026,202604,True
+2026-04-21,Weekday,,Tuesday,2,2026-04-20,Apr 2026,202604,True
+2026-04-22,Weekday,,Wednesday,3,2026-04-20,Apr 2026,202604,True
+2026-04-23,Weekday,,Thursday,4,2026-04-20,Apr 2026,202604,True
+2026-04-24,Weekend,,Friday,5,2026-04-20,Apr 2026,202604,True
+2026-04-25,Weekend,,Saturday,6,2026-04-20,Apr 2026,202604,True
+2026-04-26,Weekend,,Sunday,7,2026-04-20,Apr 2026,202604,False
+2026-04-27,Weekday,,Monday,1,2026-04-27,Apr 2026,202604,True
+2026-04-28,Weekday,,Tuesday,2,2026-04-27,Apr 2026,202604,True
+2026-04-29,Weekday,,Wednesday,3,2026-04-27,Apr 2026,202604,True
+2026-04-30,Weekday,,Thursday,4,2026-04-27,Apr 2026,202604,True
+2026-05-01,Weekend,,Friday,5,2026-04-27,May 2026,202605,True
+2026-05-02,Weekend,,Saturday,6,2026-04-27,May 2026,202605,True
+2026-05-03,Weekend,,Sunday,7,2026-04-27,May 2026,202605,False
+2026-05-04,Weekday,,Monday,1,2026-05-04,May 2026,202605,True
+2026-05-05,Weekday,,Tuesday,2,2026-05-04,May 2026,202605,True
+2026-05-06,Weekday,,Wednesday,3,2026-05-04,May 2026,202605,True
+2026-05-07,Weekday,,Thursday,4,2026-05-04,May 2026,202605,True
+2026-05-08,Weekend,,Friday,5,2026-05-04,May 2026,202605,True
+2026-05-09,Weekend,,Saturday,6,2026-05-04,May 2026,202605,True
+2026-05-10,Weekend,,Sunday,7,2026-05-04,May 2026,202605,False
+2026-05-11,Weekday,,Monday,1,2026-05-11,May 2026,202605,True
+2026-05-12,Weekday,,Tuesday,2,2026-05-11,May 2026,202605,True
+2026-05-13,Weekday,,Wednesday,3,2026-05-11,May 2026,202605,True
+2026-05-14,Weekday,Victoria Day,Thursday,4,2026-05-11,May 2026,202605,True
+2026-05-15,Weekend,Victoria Day,Friday,5,2026-05-11,May 2026,202605,True
+2026-05-16,Long weekend,Victoria Day,Saturday,6,2026-05-11,May 2026,202605,True
+2026-05-17,Long weekend,Victoria Day,Sunday,7,2026-05-11,May 2026,202605,False
+2026-05-18,Long weekend,Victoria Day,Monday,1,2026-05-18,May 2026,202605,False
+2026-05-19,Weekday,,Tuesday,2,2026-05-18,May 2026,202605,True
+2026-05-20,Weekday,,Wednesday,3,2026-05-18,May 2026,202605,True
+2026-05-21,Weekday,,Thursday,4,2026-05-18,May 2026,202605,True
+2026-05-22,Weekend,,Friday,5,2026-05-18,May 2026,202605,True
+2026-05-23,Weekend,,Saturday,6,2026-05-18,May 2026,202605,True
+2026-05-24,Weekend,,Sunday,7,2026-05-18,May 2026,202605,False
+2026-05-25,Weekday,,Monday,1,2026-05-25,May 2026,202605,True
+2026-05-26,Weekday,,Tuesday,2,2026-05-25,May 2026,202605,True
+2026-05-27,Weekday,,Wednesday,3,2026-05-25,May 2026,202605,True
+2026-05-28,Weekday,,Thursday,4,2026-05-25,May 2026,202605,True
+2026-05-29,Weekend,,Friday,5,2026-05-25,May 2026,202605,True
+2026-05-30,Weekend,,Saturday,6,2026-05-25,May 2026,202605,True
+2026-05-31,Weekend,,Sunday,7,2026-05-25,May 2026,202605,False
+2026-06-01,Weekday,,Monday,1,2026-06-01,Jun 2026,202606,True
+2026-06-02,Weekday,,Tuesday,2,2026-06-01,Jun 2026,202606,True
+2026-06-03,Weekday,,Wednesday,3,2026-06-01,Jun 2026,202606,True
+2026-06-04,Weekday,,Thursday,4,2026-06-01,Jun 2026,202606,True
+2026-06-05,Weekend,,Friday,5,2026-06-01,Jun 2026,202606,True
+2026-06-06,Weekend,,Saturday,6,2026-06-01,Jun 2026,202606,True
+2026-06-07,Weekend,,Sunday,7,2026-06-01,Jun 2026,202606,False
+2026-06-08,Weekday,,Monday,1,2026-06-08,Jun 2026,202606,True
+2026-06-09,Weekday,,Tuesday,2,2026-06-08,Jun 2026,202606,True
+2026-06-10,Weekday,,Wednesday,3,2026-06-08,Jun 2026,202606,True
+2026-06-11,Weekday,,Thursday,4,2026-06-08,Jun 2026,202606,True
+2026-06-12,Weekend,,Friday,5,2026-06-08,Jun 2026,202606,True
+2026-06-13,Weekend,,Saturday,6,2026-06-08,Jun 2026,202606,True
+2026-06-14,Weekend,,Sunday,7,2026-06-08,Jun 2026,202606,False
+2026-06-15,Weekday,,Monday,1,2026-06-15,Jun 2026,202606,True
+2026-06-16,Weekday,,Tuesday,2,2026-06-15,Jun 2026,202606,True
+2026-06-17,Weekday,,Wednesday,3,2026-06-15,Jun 2026,202606,True
+2026-06-18,Weekday,,Thursday,4,2026-06-15,Jun 2026,202606,True
+2026-06-19,Weekend,,Friday,5,2026-06-15,Jun 2026,202606,True
+2026-06-20,Weekend,,Saturday,6,2026-06-15,Jun 2026,202606,True
+2026-06-21,Weekend,,Sunday,7,2026-06-15,Jun 2026,202606,False
+2026-06-22,Weekday,,Monday,1,2026-06-22,Jun 2026,202606,True
+2026-06-23,Weekday,,Tuesday,2,2026-06-22,Jun 2026,202606,True
+2026-06-24,Weekday,,Wednesday,3,2026-06-22,Jun 2026,202606,True
+2026-06-25,Weekday,,Thursday,4,2026-06-22,Jun 2026,202606,True
+2026-06-26,Weekend,,Friday,5,2026-06-22,Jun 2026,202606,True
+2026-06-27,Weekend,,Saturday,6,2026-06-22,Jun 2026,202606,True
+2026-06-28,Weekend,,Sunday,7,2026-06-22,Jun 2026,202606,False
+2026-06-29,Weekday,Canada Day,Monday,1,2026-06-29,Jun 2026,202606,True
+2026-06-30,Weekday,Canada Day,Tuesday,2,2026-06-29,Jun 2026,202606,True
+2026-07-01,Long weekend,Canada Day,Wednesday,3,2026-06-29,Jul 2026,202607,False
+2026-07-02,Weekday,,Thursday,4,2026-06-29,Jul 2026,202607,True
+2026-07-03,Weekend,,Friday,5,2026-06-29,Jul 2026,202607,True
+2026-07-04,Weekend,,Saturday,6,2026-06-29,Jul 2026,202607,True
+2026-07-05,Weekend,,Sunday,7,2026-06-29,Jul 2026,202607,False
+2026-07-06,Weekday,,Monday,1,2026-07-06,Jul 2026,202607,True
+2026-07-07,Weekday,,Tuesday,2,2026-07-06,Jul 2026,202607,True
+2026-07-08,Weekday,,Wednesday,3,2026-07-06,Jul 2026,202607,True
+2026-07-09,Weekday,,Thursday,4,2026-07-06,Jul 2026,202607,True
+2026-07-10,Weekend,,Friday,5,2026-07-06,Jul 2026,202607,True
+2026-07-11,Weekend,,Saturday,6,2026-07-06,Jul 2026,202607,True
+2026-07-12,Weekend,,Sunday,7,2026-07-06,Jul 2026,202607,False
+2026-07-13,Weekday,,Monday,1,2026-07-13,Jul 2026,202607,True
+2026-07-14,Weekday,,Tuesday,2,2026-07-13,Jul 2026,202607,True
+2026-07-15,Weekday,,Wednesday,3,2026-07-13,Jul 2026,202607,True
+2026-07-16,Weekday,,Thursday,4,2026-07-13,Jul 2026,202607,True
+2026-07-17,Weekend,,Friday,5,2026-07-13,Jul 2026,202607,True
+2026-07-18,Weekend,,Saturday,6,2026-07-13,Jul 2026,202607,True
+2026-07-19,Weekend,,Sunday,7,2026-07-13,Jul 2026,202607,False
+2026-07-20,Weekday,,Monday,1,2026-07-20,Jul 2026,202607,True
+2026-07-21,Weekday,,Tuesday,2,2026-07-20,Jul 2026,202607,True
+2026-07-22,Weekday,,Wednesday,3,2026-07-20,Jul 2026,202607,True
+2026-07-23,Weekday,,Thursday,4,2026-07-20,Jul 2026,202607,True
+2026-07-24,Weekend,,Friday,5,2026-07-20,Jul 2026,202607,True
+2026-07-25,Weekend,,Saturday,6,2026-07-20,Jul 2026,202607,True
+2026-07-26,Weekend,,Sunday,7,2026-07-20,Jul 2026,202607,False
+2026-07-27,Weekday,,Monday,1,2026-07-27,Jul 2026,202607,True
+2026-07-28,Weekday,,Tuesday,2,2026-07-27,Jul 2026,202607,True
+2026-07-29,Weekday,,Wednesday,3,2026-07-27,Jul 2026,202607,True
+2026-07-30,Weekday,Civic Holiday,Thursday,4,2026-07-27,Jul 2026,202607,True
+2026-07-31,Weekend,Civic Holiday,Friday,5,2026-07-27,Jul 2026,202607,True
+2026-08-01,Long weekend,Civic Holiday,Saturday,6,2026-07-27,Aug 2026,202608,True
+2026-08-02,Long weekend,Civic Holiday,Sunday,7,2026-07-27,Aug 2026,202608,False
+2026-08-03,Long weekend,Civic Holiday,Monday,1,2026-08-03,Aug 2026,202608,False
+2026-08-04,Weekday,,Tuesday,2,2026-08-03,Aug 2026,202608,True
+2026-08-05,Weekday,,Wednesday,3,2026-08-03,Aug 2026,202608,True
+2026-08-06,Weekday,,Thursday,4,2026-08-03,Aug 2026,202608,True
+2026-08-07,Weekend,,Friday,5,2026-08-03,Aug 2026,202608,True
+2026-08-08,Weekend,,Saturday,6,2026-08-03,Aug 2026,202608,True
+2026-08-09,Weekend,,Sunday,7,2026-08-03,Aug 2026,202608,False
+2026-08-10,Weekday,,Monday,1,2026-08-10,Aug 2026,202608,True
+2026-08-11,Weekday,,Tuesday,2,2026-08-10,Aug 2026,202608,True
+2026-08-12,Weekday,,Wednesday,3,2026-08-10,Aug 2026,202608,True
+2026-08-13,Weekday,,Thursday,4,2026-08-10,Aug 2026,202608,True
+2026-08-14,Weekend,,Friday,5,2026-08-10,Aug 2026,202608,True
+2026-08-15,Weekend,,Saturday,6,2026-08-10,Aug 2026,202608,True
+2026-08-16,Weekend,,Sunday,7,2026-08-10,Aug 2026,202608,False
+2026-08-17,Weekday,,Monday,1,2026-08-17,Aug 2026,202608,True
+2026-08-18,Weekday,,Tuesday,2,2026-08-17,Aug 2026,202608,True
+2026-08-19,Weekday,,Wednesday,3,2026-08-17,Aug 2026,202608,True
+2026-08-20,Weekday,,Thursday,4,2026-08-17,Aug 2026,202608,True
+2026-08-21,Weekend,,Friday,5,2026-08-17,Aug 2026,202608,True
+2026-08-22,Weekend,,Saturday,6,2026-08-17,Aug 2026,202608,True
+2026-08-23,Weekend,,Sunday,7,2026-08-17,Aug 2026,202608,False
+2026-08-24,Weekday,,Monday,1,2026-08-24,Aug 2026,202608,True
+2026-08-25,Weekday,,Tuesday,2,2026-08-24,Aug 2026,202608,True
+2026-08-26,Weekday,,Wednesday,3,2026-08-24,Aug 2026,202608,True
+2026-08-27,Weekday,,Thursday,4,2026-08-24,Aug 2026,202608,True
+2026-08-28,Weekend,,Friday,5,2026-08-24,Aug 2026,202608,True
+2026-08-29,Weekend,,Saturday,6,2026-08-24,Aug 2026,202608,True
+2026-08-30,Weekend,,Sunday,7,2026-08-24,Aug 2026,202608,False
+2026-08-31,Weekday,,Monday,1,2026-08-31,Aug 2026,202608,True
+2026-09-01,Weekday,,Tuesday,2,2026-08-31,Sep 2026,202609,True
+2026-09-02,Weekday,,Wednesday,3,2026-08-31,Sep 2026,202609,True
+2026-09-03,Weekday,Labour Day,Thursday,4,2026-08-31,Sep 2026,202609,True
+2026-09-04,Weekend,Labour Day,Friday,5,2026-08-31,Sep 2026,202609,True
+2026-09-05,Long weekend,Labour Day,Saturday,6,2026-08-31,Sep 2026,202609,True
+2026-09-06,Long weekend,Labour Day,Sunday,7,2026-08-31,Sep 2026,202609,False
+2026-09-07,Long weekend,Labour Day,Monday,1,2026-09-07,Sep 2026,202609,False
+2026-09-08,Weekday,,Tuesday,2,2026-09-07,Sep 2026,202609,True
+2026-09-09,Weekday,,Wednesday,3,2026-09-07,Sep 2026,202609,True
+2026-09-10,Weekday,,Thursday,4,2026-09-07,Sep 2026,202609,True
+2026-09-11,Weekend,,Friday,5,2026-09-07,Sep 2026,202609,True
+2026-09-12,Weekend,,Saturday,6,2026-09-07,Sep 2026,202609,True
+2026-09-13,Weekend,,Sunday,7,2026-09-07,Sep 2026,202609,False
+2026-09-14,Weekday,,Monday,1,2026-09-14,Sep 2026,202609,True
+2026-09-15,Weekday,,Tuesday,2,2026-09-14,Sep 2026,202609,True
+2026-09-16,Weekday,,Wednesday,3,2026-09-14,Sep 2026,202609,True
+2026-09-17,Weekday,,Thursday,4,2026-09-14,Sep 2026,202609,True
+2026-09-18,Weekend,,Friday,5,2026-09-14,Sep 2026,202609,True
+2026-09-19,Weekend,,Saturday,6,2026-09-14,Sep 2026,202609,True
+2026-09-20,Weekend,,Sunday,7,2026-09-14,Sep 2026,202609,False
+2026-09-21,Weekday,,Monday,1,2026-09-21,Sep 2026,202609,True
+2026-09-22,Weekday,,Tuesday,2,2026-09-21,Sep 2026,202609,True
+2026-09-23,Weekday,,Wednesday,3,2026-09-21,Sep 2026,202609,True
+2026-09-24,Weekday,,Thursday,4,2026-09-21,Sep 2026,202609,True
+2026-09-25,Weekend,,Friday,5,2026-09-21,Sep 2026,202609,True
+2026-09-26,Weekend,,Saturday,6,2026-09-21,Sep 2026,202609,True
+2026-09-27,Weekend,,Sunday,7,2026-09-21,Sep 2026,202609,False
+2026-09-28,Weekday,,Monday,1,2026-09-28,Sep 2026,202609,True
+2026-09-29,Weekday,,Tuesday,2,2026-09-28,Sep 2026,202609,True
+2026-09-30,Weekday,,Wednesday,3,2026-09-28,Sep 2026,202609,True
+2026-10-01,Weekday,,Thursday,4,2026-09-28,Oct 2026,202610,True
+2026-10-02,Weekend,,Friday,5,2026-09-28,Oct 2026,202610,True
+2026-10-03,Weekend,,Saturday,6,2026-09-28,Oct 2026,202610,True
+2026-10-04,Weekend,,Sunday,7,2026-09-28,Oct 2026,202610,False
+2026-10-05,Weekday,,Monday,1,2026-10-05,Oct 2026,202610,True
+2026-10-06,Weekday,,Tuesday,2,2026-10-05,Oct 2026,202610,True
+2026-10-07,Weekday,,Wednesday,3,2026-10-05,Oct 2026,202610,True
+2026-10-08,Weekday,Thanksgiving,Thursday,4,2026-10-05,Oct 2026,202610,True
+2026-10-09,Weekend,Thanksgiving,Friday,5,2026-10-05,Oct 2026,202610,True
+2026-10-10,Long weekend,Thanksgiving,Saturday,6,2026-10-05,Oct 2026,202610,True
+2026-10-11,Long weekend,Thanksgiving,Sunday,7,2026-10-05,Oct 2026,202610,False
+2026-10-12,Long weekend,Thanksgiving,Monday,1,2026-10-12,Oct 2026,202610,False
+2026-10-13,Weekday,,Tuesday,2,2026-10-12,Oct 2026,202610,True
+2026-10-14,Weekday,,Wednesday,3,2026-10-12,Oct 2026,202610,True
+2026-10-15,Weekday,,Thursday,4,2026-10-12,Oct 2026,202610,True
+2026-10-16,Weekend,,Friday,5,2026-10-12,Oct 2026,202610,True
+2026-10-17,Weekend,,Saturday,6,2026-10-12,Oct 2026,202610,True
+2026-10-18,Weekend,,Sunday,7,2026-10-12,Oct 2026,202610,False
+2026-10-19,Weekday,,Monday,1,2026-10-19,Oct 2026,202610,True
+2026-10-20,Weekday,,Tuesday,2,2026-10-19,Oct 2026,202610,True
+2026-10-21,Weekday,,Wednesday,3,2026-10-19,Oct 2026,202610,True
+2026-10-22,Weekday,,Thursday,4,2026-10-19,Oct 2026,202610,True
+2026-10-23,Weekend,,Friday,5,2026-10-19,Oct 2026,202610,True
+2026-10-24,Weekend,,Saturday,6,2026-10-19,Oct 2026,202610,True
+2026-10-25,Weekend,,Sunday,7,2026-10-19,Oct 2026,202610,False
+2026-10-26,Weekday,,Monday,1,2026-10-26,Oct 2026,202610,True
+2026-10-27,Weekday,,Tuesday,2,2026-10-26,Oct 2026,202610,True
+2026-10-28,Weekday,,Wednesday,3,2026-10-26,Oct 2026,202610,True
+2026-10-29,Weekday,,Thursday,4,2026-10-26,Oct 2026,202610,True
+2026-10-30,Weekend,,Friday,5,2026-10-26,Oct 2026,202610,True
+2026-10-31,Weekend,,Saturday,6,2026-10-26,Oct 2026,202610,True
+2026-11-01,Weekend,,Sunday,7,2026-10-26,Nov 2026,202611,False
+2026-11-02,Weekday,,Monday,1,2026-11-02,Nov 2026,202611,True
+2026-11-03,Weekday,,Tuesday,2,2026-11-02,Nov 2026,202611,True
+2026-11-04,Weekday,,Wednesday,3,2026-11-02,Nov 2026,202611,True
+2026-11-05,Weekday,,Thursday,4,2026-11-02,Nov 2026,202611,True
+2026-11-06,Weekend,,Friday,5,2026-11-02,Nov 2026,202611,True
+2026-11-07,Weekend,,Saturday,6,2026-11-02,Nov 2026,202611,True
+2026-11-08,Weekend,,Sunday,7,2026-11-02,Nov 2026,202611,False
+2026-11-09,Weekday,,Monday,1,2026-11-09,Nov 2026,202611,True
+2026-11-10,Weekday,,Tuesday,2,2026-11-09,Nov 2026,202611,True
+2026-11-11,Weekday,,Wednesday,3,2026-11-09,Nov 2026,202611,True
+2026-11-12,Weekday,,Thursday,4,2026-11-09,Nov 2026,202611,True
+2026-11-13,Weekend,,Friday,5,2026-11-09,Nov 2026,202611,True
+2026-11-14,Weekend,,Saturday,6,2026-11-09,Nov 2026,202611,True
+2026-11-15,Weekend,,Sunday,7,2026-11-09,Nov 2026,202611,False
+2026-11-16,Weekday,,Monday,1,2026-11-16,Nov 2026,202611,True
+2026-11-17,Weekday,,Tuesday,2,2026-11-16,Nov 2026,202611,True
+2026-11-18,Weekday,,Wednesday,3,2026-11-16,Nov 2026,202611,True
+2026-11-19,Weekday,,Thursday,4,2026-11-16,Nov 2026,202611,True
+2026-11-20,Weekend,,Friday,5,2026-11-16,Nov 2026,202611,True
+2026-11-21,Weekend,,Saturday,6,2026-11-16,Nov 2026,202611,True
+2026-11-22,Weekend,,Sunday,7,2026-11-16,Nov 2026,202611,False
+2026-11-23,Weekday,,Monday,1,2026-11-23,Nov 2026,202611,True
+2026-11-24,Weekday,,Tuesday,2,2026-11-23,Nov 2026,202611,True
+2026-11-25,Weekday,,Wednesday,3,2026-11-23,Nov 2026,202611,True
+2026-11-26,Weekday,,Thursday,4,2026-11-23,Nov 2026,202611,True
+2026-11-27,Weekend,,Friday,5,2026-11-23,Nov 2026,202611,True
+2026-11-28,Weekend,,Saturday,6,2026-11-23,Nov 2026,202611,True
+2026-11-29,Weekend,,Sunday,7,2026-11-23,Nov 2026,202611,False

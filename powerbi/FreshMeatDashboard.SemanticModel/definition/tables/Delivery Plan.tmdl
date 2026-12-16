@@ -1,0 +1,72 @@
+/// Forecast-driven delivery plan for the next 5 weeks.
+table 'Delivery Plan'
+
+	/// Packs the plan sends to stores.
+	measure 'Planned Units' = SUM ( 'Delivery Plan'[Planned Units Amount] )
+		formatString: #,0
+		displayFolder: Plan
+
+	/// Forecast demand in packs.
+	measure 'Forecast Units' = SUM ( 'Delivery Plan'[Forecast Units Amount] )
+		formatString: #,0
+		displayFolder: Plan
+
+	/// Cases to order.
+	measure 'Planned Cases' = SUM ( 'Delivery Plan'[Planned Cases Amount] )
+		formatString: #,0
+		displayFolder: Plan
+
+	column 'Plan Date'
+		dataType: dateTime
+		formatString: ddd mmm d
+		summarizeBy: none
+		sourceColumn: Plan Date
+
+	column 'Store ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	column SKU
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column 'Plan Day Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Plan Day Type
+
+	column 'Forecast Units Amount'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Forecast Units Amount
+
+	column 'Planned Units Amount'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Planned Units Amount
+
+	column 'Planned Cases Amount'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Planned Cases Amount
+
+	partition 'Delivery Plan' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataRoot, [RelativePath = "Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/main/data/model/delivery_plan.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"date", "store_id", "sku", "day_type", "forecast_units", "planned_delivery_units", "planned_cases"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"store_id", type text}, {"sku", type text}, {"day_type", type text}, {"forecast_units", type number}, {"planned_delivery_units", Int64.Type}, {"planned_cases", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"date", "Plan Date"}, {"store_id", "Store ID"}, {"sku", "SKU"}, {"day_type", "Plan Day Type"}, {"forecast_units", "Forecast Units Amount"}, {"planned_delivery_units", "Planned Units Amount"}, {"planned_cases", "Planned Cases Amount"}})
+				in
+				    Renamed
