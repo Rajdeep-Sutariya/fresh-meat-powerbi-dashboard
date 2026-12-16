@@ -280,6 +280,91 @@ def next_weeks(t, k):
     return fig
 
 
+def linkedin_card(t, k):
+    """One-image summary for social posts: finding, results and how it is built."""
+    h, ho = k["history"], k["holdout_13_weeks"]
+    fig = plt.figure(figsize=(12, 10.16), dpi=150, facecolor=BG)
+    hdr = fig.add_axes([0, 0.84, 1, 0.16])
+    hdr.set_facecolor(NAVY)
+    hdr.set_xticks([]), hdr.set_yticks([])
+    for sp in hdr.spines.values():
+        sp.set_visible(False)
+    hdr.text(0.04, 0.64, "One truck was causing most of the meat waste", color="white", fontsize=27,
+             fontweight="bold", va="center")
+    hdr.text(0.04, 0.27, f"Power BI analysis  \u00b7  {h['stores']} stores  \u00b7  {h['products']} products  "
+             f"\u00b7  {h['days'] // 7} weeks of sales", color="#C9D3E0", fontsize=14, va="center")
+
+    def panel(x, y, w, hh):
+        fig.patches.append(FancyBboxPatch((x, y), w, hh, boxstyle="round,pad=0,rounding_size=0.012",
+                                          transform=fig.transFigure, facecolor=CARD, edgecolor="#E1E5EB",
+                                          zorder=-1))
+
+    # Finding: shrink by truck day
+    panel(0.04, 0.35, 0.44, 0.46)
+    fig.text(0.06, 0.775, "Packs written off, by delivery day", color=NAVY, fontsize=14, fontweight="bold")
+    g = t["fact_deliveries"].groupby("truck_day")[["units_shrunk", "units_received"]].sum().reindex(DAYS).dropna()
+    pct = g.units_shrunk / g.units_received
+    ax = fig.add_axes([0.08, 0.415, 0.38, 0.315])
+    bars = ax.bar(pct.index.str[:3], pct.values, width=0.62,
+                  color=[CORAL if d == "Saturday" else "#F3B9A6" for d in pct.index])
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="x", labelsize=12, length=0)
+    for b, v in zip(bars, pct.values, strict=True):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.004, f"{v:.1%}", ha="center", fontsize=12,
+                fontweight="bold" if v > 0.1 else "normal", color=NAVY)
+    ax.set_ylim(0, pct.max() * 1.18)
+    sat_recv = g.loc["Saturday", "units_received"] / g.units_received.sum()
+    sat_waste = g.loc["Saturday", "units_shrunk"] / g.units_shrunk.sum()
+    fig.text(0.26, 0.375, f"Saturday truck: {sat_recv:.0%} of packs delivered, {sat_waste:.0%} of packs thrown out",
+             ha="center", fontsize=10.5, color=MUTED)
+
+    # Results: 13-week hold-out
+    panel(0.52, 0.35, 0.44, 0.46)
+    fig.text(0.54, 0.775, "Forecast plan vs current, 13-week test", color=NAVY, fontsize=14, fontweight="bold")
+    tiles = [("Shrink", ho["shrink_cost_change_pct"], TEAL), ("Markdowns", ho["markdown_change_pct"], TEAL),
+             ("Gross profit", ho["gross_profit_change_pct"], TEAL), ("Sales", ho["net_sales_change_pct"], GREY)]
+    for i, (label, v, col) in enumerate(tiles):
+        cx, cy = 0.54 + (i % 2) * 0.205, 0.585 - (i // 2) * 0.165
+        fig.patches.append(FancyBboxPatch((cx, cy), 0.19, 0.145, boxstyle="round,pad=0,rounding_size=0.01",
+                                          transform=fig.transFigure, facecolor="#EEF6F6" if col == TEAL
+                                          else "#F1F3F6", edgecolor="none"))
+        fig.text(cx + 0.095, cy + 0.085, f"{v:+.1f}%", ha="center", va="center", fontsize=26,
+                 fontweight="bold", color=col if col == TEAL else NAVY)
+        fig.text(cx + 0.095, cy + 0.03, label, ha="center", va="center", fontsize=12, color=MUTED)
+    so = ho["stockout_rate_pct"]
+    fig.text(0.74, 0.375, f"Trade-off shown on the report: empty-shelf days {so[0]:.1f}% \u2192 {so[1]:.1f}%",
+             ha="center", fontsize=10.5, color=MUTED)
+
+    # How it is built: pipeline diagram
+    panel(0.04, 0.085, 0.92, 0.235)
+    fig.text(0.06, 0.29, "How it is built", color=NAVY, fontsize=14, fontweight="bold")
+    steps = [("Raw data", "sales, deliveries,\nshrink, 13-week test"),
+             ("Star schema", "11 tables,\ntotals checked"),
+             ("DAX", "31 documented\nmeasures"),
+             ("Power BI report", "4 pages for\ndecision-makers")]
+    w, gap, x0, y0 = 0.19, 0.04, 0.06, 0.135
+    for i, (title, sub) in enumerate(steps):
+        x = x0 + i * (w + gap)
+        fig.patches.append(FancyBboxPatch((x, y0), w, 0.12, boxstyle="round,pad=0,rounding_size=0.01",
+                                          transform=fig.transFigure,
+                                          facecolor=NAVY if i == 3 else "#E8EDF3", edgecolor="none"))
+        fig.text(x + w / 2, y0 + 0.08, title, ha="center", va="center", fontsize=14, fontweight="bold",
+                 color="white" if i == 3 else NAVY)
+        fig.text(x + w / 2, y0 + 0.035, sub, ha="center", va="center", fontsize=10.5,
+                 color="#C9D3E0" if i == 3 else MUTED, linespacing=1.3)
+        if i < 3:
+            fig.text(x + w + gap / 2, y0 + 0.06, "\u2192", ha="center", va="center", fontsize=24, color=TEAL)
+    fig.text(0.5, 0.105, "Rebuilt and validated by GitHub Actions on every change", ha="center", fontsize=10.5,
+             color=TEAL, fontweight="bold")
+
+    fig.text(0.04, 0.04, "Rajdeepkumar Sutariya  \u00b7  Data & Business Analyst", fontsize=12, color=NAVY,
+             fontweight="bold")
+    fig.text(0.96, 0.04, "Simulated sales, real Canadian shelf prices  \u00b7  github.com/Rajdeep-Sutariya",
+             ha="right", fontsize=10.5, color=MUTED)
+    return fig
+
+
 def main() -> None:
     t = load()
     k = json.loads((ROOT / "docs" / "kpis.json").read_text())
@@ -290,6 +375,10 @@ def main() -> None:
         fig.savefig(path, facecolor=BG)
         plt.close(fig)
         print("wrote", path.relative_to(ROOT))
+    fig = linkedin_card(t, k)
+    fig.savefig(IMG / "summary-card.png", facecolor=BG)
+    plt.close(fig)
+    print("wrote", (IMG / "summary-card.png").relative_to(ROOT))
 
 
 if __name__ == "__main__":
