@@ -1,0 +1,7 @@
+# Stage 1: fail only on real bugs (syntax errors, undefined names, broken comparisons).
+# Stage 2, once the code is cleaned up: change select to ["E", "F", "I", "B"].
+line-length = 100
+extend-exclude = ["static", "templates", "data", ".venv"]
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]
