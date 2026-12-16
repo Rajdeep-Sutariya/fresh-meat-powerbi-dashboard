@@ -1,0 +1,6 @@
+# Generated output: collapse diffs and keep it out of the language bar
+data/** linguist-generated
+docs/** linguist-generated
+powerbi/** linguist-generated
+*.gz binary
+*.png binary
