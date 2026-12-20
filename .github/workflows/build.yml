@@ -51,6 +51,7 @@ jobs:
         run: python scripts/render_previews.py
 
       - name: Commit generated files
+        id: commit
         run: |
           git add data docs powerbi
           if git diff --cached --quiet; then
@@ -61,3 +62,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rebuild data model, Power BI project and previews"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Tells the profile repo (github.com/Rajdeep-Sutariya) to refresh its
+      # dashboard spotlight right away. Needs a fine-grained token saved as the
+      # PROFILE_REPO_TOKEN secret, with Contents: read and write on the profile
+      # repo only. Without the secret this step is skipped and the profile's
+      # daily sync picks up the change instead.
+      - name: Notify profile README
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          PROFILE_REPO_TOKEN: ${{ secrets.PROFILE_REPO_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_REPO_TOKEN" ]; then
+            echo "PROFILE_REPO_TOKEN not set; the profile's daily sync will pick this up."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $PROFILE_REPO_TOKEN" \
+            https://api.github.com/repos/${{ github.repository_owner }}/${{ github.repository_owner }}/dispatches \
+            -d '{"event_type":"powerbi-dashboard-updated"}'
