@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   build:
@@ -50,6 +51,9 @@ jobs:
       - name: Render preview images
         run: python scripts/render_previews.py
 
+      - name: Build live dashboard data (checks totals against the KPIs)
+        run: python scripts/build_site.py
+
       - name: Commit generated files
         id: commit
         run: |
@@ -63,6 +67,16 @@ jobs:
           git commit -m "Rebuild data model, Power BI project and previews"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GitHub Pages doesn't rebuild on commits made with the workflow's own
+      # token, so ask for a build. Needs Pages set to deploy from main, /docs.
+      - name: Publish live dashboard
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" \
+            || echo "::warning::Live dashboard not republished. Check Settings > Pages."
 
       # Tells the profile repo (github.com/Rajdeep-Sutariya) to refresh its
       # dashboard spotlight right away. Needs a fine-grained token saved as the

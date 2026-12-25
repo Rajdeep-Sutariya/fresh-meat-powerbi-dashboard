@@ -2,6 +2,8 @@
 
 [![Build dashboard](https://github.com/Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/actions/workflows/build.yml/badge.svg)](https://github.com/Rajdeep-Sutariya/fresh-meat-powerbi-dashboard/actions/workflows/build.yml)
 
+**[Open the live dashboard](https://rajdeep-sutariya.github.io/fresh-meat-powerbi-dashboard/)**: filter by store, category and period in your browser. No sign-in or Power BI needed.
+
 A four-page Power BI report that shows a grocery meat manager where money is lost to waste and markdowns, and what a forecast-driven delivery plan changes. Built on my [fresh meat replenishment project](https://github.com/Rajdeep-Sutariya/fresh-meat-replenishment-optimization).
 
 > **Key insights (for non-technical readers)**
@@ -9,6 +11,12 @@ A four-page Power BI report that shows a grocery meat manager where money is los
 > - **The answer:** Most waste comes from one delivery: **18.3% of packs from the Saturday truck are thrown out**, against 2.5–3.3% on other days. In a 13-week test, the forecast plan cut **shrink by 42.7%** and **markdowns by 23.0%**, and raised **gross profit by 38.8%** with sales held steady (+0.4%).
 > - **The trade-off:** Empty-shelf days rose slightly, from 5.9% to 6.7% of store-product-days. The dashboard shows this next to the gains.
 > - **Data:** Simulated sales for 50 weeks (after a 14-day warm-up), with real Canadian shelf prices and pack sizes. No employer data is used.
+
+## The live dashboard
+
+[![Live web dashboard: shrink by week and by store, with store, category and period filters](docs/img/live-dashboard.png)](https://rajdeep-sutariya.github.io/fresh-meat-powerbi-dashboard/)
+
+The web version covers the same four topics as the Power BI report and adds an order list for each store and truck day. It is plain HTML, CSS and JavaScript on GitHub Pages, with no libraries. Its data file is built from the same model tables, and the build stops if the totals differ from the report's.
 
 ## The dashboard
 
@@ -28,7 +36,7 @@ A four-page Power BI report that shows a grocery meat manager where money is los
 
 ![Next 5 weeks plan page](docs/img/page4-next-weeks.png)
 
-*These images are rendered with Python from the same model tables and measure logic as the report, so they read without Power BI installed. Open the project in Power BI Desktop for the interactive version with slicers and drill-through.*
+*These images are rendered with Python from the same model tables and measure logic as the report, so they read without Power BI installed. For an interactive version, use the [live dashboard](https://rajdeep-sutariya.github.io/fresh-meat-powerbi-dashboard/) or open the project in Power BI Desktop.*
 
 ## What this shows I can do
 
@@ -39,6 +47,7 @@ A four-page Power BI report that shows a grocery meat manager where money is los
 | Power Query (M) | Each table loads straight from this repo, typed and renamed, so the report refreshes with no local files |
 | Dashboard design for decision-makers | One headline per page, KPI cards first, waste in coral, the plan in teal |
 | Data validation | The build stops if model totals don't match the source project's own figures |
+| Web dashboard | Interactive page with filters, tooltips and table views in plain JavaScript: [`docs/app.js`](docs/app.js) |
 | Automation and CI | One GitHub Actions run rebuilds the data, the Power BI project and the previews, lints the code and validates every report file against Microsoft's schemas |
 
 ## How it's built
@@ -51,9 +60,10 @@ scripts/build_model.py      → data/model/*.csv   star schema, totals checked a
 scripts/generate_pbip.py    → powerbi/           Power BI project: TMDL model + PBIR report pages
 scripts/validate_report.py  → checks every report file against Microsoft's published schemas
 scripts/render_previews.py  → docs/img/*.png     page previews for this README
+scripts/build_site.py       → docs/data.json     data for the live dashboard (docs/index.html)
 ```
 
-The [Build dashboard](.github/workflows/build.yml) workflow runs all four steps and commits the results. It runs when the scripts change or when started by hand from the Actions tab. It does not run on a schedule.
+The [Build dashboard](.github/workflows/build.yml) workflow runs all five steps and commits the results. It runs when the scripts change or when started by hand from the Actions tab. It does not run on a schedule.
 
 ## Open it in Power BI Desktop
 
@@ -87,6 +97,8 @@ pip install -r requirements.txt
 python scripts/build_model.py --source ../fresh-meat-replenishment-optimization
 python scripts/generate_pbip.py
 python scripts/render_previews.py
+python scripts/build_site.py
+python -m http.server --directory docs   # live dashboard at http://localhost:8000
 ```
 
 ## Contact

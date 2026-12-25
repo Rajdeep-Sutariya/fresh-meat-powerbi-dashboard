@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fresh Meat Waste Dashboard</title>
+<meta name="claude:search" content="Interactive dashboard on fresh meat sales, waste and markdowns for 8 simulated grocery stores. Filter by period, store and category across four views: overview, where waste comes from, forecast plan vs current, and a 5-week order plan. Navy header, white chart cards, coral for waste, teal for the plan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive grocery meat waste dashboard: 8 stores, 60 products, 50 weeks. Simulated sales with real Canadian shelf prices.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Fresh meat waste dashboard</h1>
+    <p id="intro">One truck causes most of the waste. See which stores and products lose money, and what a better delivery plan saves.</p>
+    <nav aria-label="Dashboard views">
+      <a href="#overview">Overview</a>
+      <a href="#waste">Where waste comes from</a>
+      <a href="#plan">Forecast plan vs current</a>
+      <a href="#orders">5-week order plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="filters" aria-label="Filters">
+    <label id="period-field">Period
+      <select id="period">
+        <option value="50">All 50 weeks</option>
+        <option value="25">Last 25 weeks</option>
+        <option value="13">Last 13 weeks</option>
+        <option value="4">Last 4 weeks</option>
+      </select>
+    </label>
+    <label id="week-field">Plan week
+      <select id="week"><option value="">All 5 weeks</option></select>
+    </label>
+    <label>Store <select id="store"><option value="">All stores</option></select></label>
+    <label>Category <select id="category"><option value="">All categories</option></select></label>
+    <button type="reset">Reset</button>
+  </form>
+
+  <h2 id="headline" aria-live="polite">Loading the dashboard data…</h2>
+  <p id="note"></p>
+  <dl id="kpis"></dl>
+  <div id="cards"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>About the data.</strong> Sales are simulated for 8 stores and 60 products, priced with real Canadian shelf prices and pack sizes. No employer data is used. <span id="through"></span></p>
+    <p><strong>Terms.</strong> Shrink is meat thrown out, at cost. A markdown is the money given up by selling a pack at a clearance price.</p>
+    <p>The numbers come from the same tables as the <a href="https://github.com/Rajdeep-Sutariya/fresh-meat-powerbi-dashboard">Power BI report</a>, and each build checks them against it. Built by Rajdeep Sutariya.</p>
+  </div>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
