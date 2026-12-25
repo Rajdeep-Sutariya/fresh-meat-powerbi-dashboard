@@ -1,6 +1,9 @@
 # Generated output: collapse diffs and keep it out of the language bar
 data/** linguist-generated
 docs/** linguist-generated
+docs/index.html -linguist-generated
+docs/style.css -linguist-generated
+docs/app.js -linguist-generated
 powerbi/** linguist-generated
 *.gz binary
 *.png binary
